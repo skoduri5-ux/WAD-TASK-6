@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Course Analytics</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Students at Academic Risk</h2>
+  <div id="risk"></div>
+
+  <h2>Class Averages</h2>
+  <div id="average"></div>
+
+  <script>
+    fetch("courseAnalytics.json")
+      .then(response => response.json())
+      .then(data => {
+        let riskOutput = "";
+        let totalInternal = 0;
+        let totalAssignments = 0;
+        let assignmentCount = 0;
+
+        data.students.forEach(s => {
+          let reason = [];
+
+          if (s.attendance_percentage < 75)
+            reason.push("Low Attendance");
+
+          if (s.internal_marks < 40)
+            reason.push("Low Internal Marks");
+
+          if (reason.length > 0) {
+            riskOutput += `<p>${s.name} - ${reason.join(" & ")}</p>`;
+          }
+
+          totalInternal += s.internal_marks;
+          s.assignment_scores.forEach(score => {
+            totalAssignments += score;
+            assignmentCount++;
+          });
+        });
+
+        let avgInternal = totalInternal / data.students.length;
+        let avgAssignment = totalAssignments / assignmentCount;
+
+        document.getElementById("risk").innerHTML = riskOutput;
+        document.getElementById("average").innerHTML = `
+          Average Internal Marks: ${avgInternal.toFixed(2)}<br>
+          Average Assignment Score: ${avgAssignment.toFixed(2)}
+        `;
+      });
+  </script>
+</body>
+</html>

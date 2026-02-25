@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Students with High CGPA</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Students with CGPA greater than 8.0</h2>
+  <div id="output"></div>
+
+  <script>
+    fetch("students.json")
+      .then(response => response.json())
+      .then(data => {
+        const result = data.filter(student => student.cgpa > 8.0);
+        let output = "";
+
+        result.forEach(s => {
+          output += `
+            <p>
+              ID: ${s.student_id}<br>
+              Name: ${s.name}<br>
+              Department: ${s.department}<br>
+              CGPA: ${s.cgpa}
+            </p><hr>
+          `;
+        });
+
+        document.getElementById("output").innerHTML = output;
+      });
+  </script>
+</body>
+</html>

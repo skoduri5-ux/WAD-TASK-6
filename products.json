@@ -1,0 +1,23 @@
+[
+  {
+    "product_id": 1,
+    "product_name": "Laptop",
+    "price": 55000,
+    "category": "Electronics",
+    "rating": 4.5
+  },
+  {
+    "product_id": 2,
+    "product_name": "Headphones",
+    "price": 2000,
+    "category": "Electronics",
+    "rating": 4.2
+  },
+  {
+    "product_id": 3,
+    "product_name": "Office Chair",
+    "price": 4500,
+    "category": "Furniture",
+    "rating": 4.0
+  }
+]

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2>Products</h2>
+
+  <select id="categoryFilter" onchange="filterProducts()">
+    <option value="All">All</option>
+    <option value="Electronics">Electronics</option>
+    <option value="Furniture">Furniture</option>
+  </select>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Price</th><th>Category</th><th>Rating</th>
+      </tr>
+    </thead>
+    <tbody id="productTable"></tbody>
+  </table>
+
+  <p id="avgRating"></p>
+
+  <h3>Add New Product</h3>
+  <input id="name" placeholder="Name">
+  <input id="price" type="number" placeholder="Price">
+  <input id="category" placeholder="Category">
+  <input id="rating" type="number" step="0.1" placeholder="Rating">
+  <button onclick="addProduct()">Add</button>
+
+  <script>
+    let products = [];
+
+    fetch("products.json")
+      .then(res => res.json())
+      .then(data => {
+        products = data;
+        displayProducts(products);
+      });
+
+    function displayProducts(list) {
+      let table = "";
+      let ratingSum = 0;
+
+      list.forEach(p => {
+        table += `
+          <tr>
+            <td>${p.product_id}</td>
+            <td>${p.product_name}</td>
+            <td>${p.price}</td>
+            <td>${p.category}</td>
+            <td>${p.rating}</td>
+          </tr>
+        `;
+        ratingSum += p.rating;
+      });
+
+      document.getElementById("productTable").innerHTML = table;
+      document.getElementById("avgRating").innerText =
+        "Average Rating: " + (ratingSum / list.length).toFixed(2);
+    }
+
+    function filterProducts() {
+      let category = document.getElementById("categoryFilter").value;
+      if (category === "All") displayProducts(products);
+      else displayProducts(products.filter(p => p.category === category));
+    }
+
+    function addProduct() {
+      let newProduct = {
+        product_id: products.length + 1,
+        product_name: document.getElementById("name").value,
+        price: Number(document.getElementById("price").value),
+        category: document.getElementById("category").value,
+        rating: Number(document.getElementById("rating").value)
+      };
+
+      products.push(newProduct);
+      displayProducts(products);
+    }
+  </script>
+
+</body>
+</html>
